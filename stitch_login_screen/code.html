@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f48c25",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<title>ScribeCloud - The Magic of Writing</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display overflow-hidden">
+<!-- Main Splash Container -->
+<div class="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-primary via-[#fbbf24] to-primary">
+<!-- Whimsical Background Elements -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<!-- Floating Book Icon 1 -->
+<div class="absolute top-10 left-10 text-white/20 rotate-12">
+<span class="material-symbols-outlined !text-[120px]" style="">book_4</span>
+</div>
+<!-- Floating Sparkle 1 -->
+<div class="absolute top-20 right-[15%] text-white/30">
+<span class="material-symbols-outlined !text-[60px]" style="">auto_awesome</span>
+</div>
+<!-- Floating Cloud 1 -->
+<div class="absolute bottom-[20%] left-[5%] text-white/20">
+<span class="material-symbols-outlined !text-[180px]" style="">cloud</span>
+</div>
+<!-- Floating Book Icon 2 -->
+<div class="absolute bottom-10 right-10 text-white/20 -rotate-12">
+<span class="material-symbols-outlined !text-[100px]" style="">menu_book</span>
+</div>
+<!-- Floating Sparkle 2 -->
+<div class="absolute top-[40%] left-[20%] text-white/40">
+<span class="material-symbols-outlined !text-[40px]" style="">colors_spark</span>
+</div>
+<!-- Floating Cloud 2 -->
+<div class="absolute top-[-5%] right-[10%] text-white/10">
+<span class="material-symbols-outlined !text-[240px]" style="">cloud</span>
+</div>
+<!-- Floating Pencil -->
+<div class="absolute bottom-[40%] right-[20%] text-white/20 rotate-45">
+<span class="material-symbols-outlined !text-[80px]" style="">edit_note</span>
+</div>
+</div>
+<!-- Central Content -->
+<div class="relative z-10 flex flex-col items-center gap-8 text-center px-4">
+<!-- Animated Focal Point: Book & Magic -->
+<div class="relative flex items-center justify-center">
+<div class="absolute inset-0 bg-white/20 blur-3xl rounded-full scale-150"></div>
+<div class="relative bg-white p-8 rounded-xl shadow-2xl flex items-center justify-center">
+<span class="material-symbols-outlined !text-[120px] text-primary" style="">auto_stories</span>
+<!-- Floating Sparks around the book -->
+<div class="absolute -top-4 -right-4 text-primary">
+<span class="material-symbols-outlined !text-[40px]" style="">flare</span>
+</div>
+<div class="absolute -bottom-2 -left-6 text-primary/60">
+<span class="material-symbols-outlined !text-[32px]" style="">time_auto</span>
+</div>
+</div>
+</div>
+<!-- App Branding -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-center gap-3">
+<div class="size-10 text-white">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h1 class="text-white text-6xl md:text-7xl font-black leading-none tracking-tighter" style="">
+                        AssignMate
+                    </h1>
+</div>
+<p class="text-white/90 text-lg md:text-xl font-medium max-w-md mx-auto" style=""><li><ul><strong>“Your trusted partner for assignments and records.”</strong></ul></li></p>
+</div>
+<!-- Loading / Progress Indicator -->
+<div class="mt-8 flex flex-col items-center gap-4">
+<div class="w-48 h-1.5 bg-white/30 rounded-full overflow-hidden">
+<div class="h-full bg-white w-2/3 rounded-full"></div>
+</div>
+<span class="text-white/80 text-sm font-bold tracking-[0.2em] uppercase" style="">
+                    Conjuring your dashboard...
+                </span>
+</div>
+</div>
+<!-- Bottom Navigation Hints (Optional for Splash) -->
+<div class="absolute bottom-10 flex gap-6 text-white/60 text-sm font-medium">
+<span class="" style="">Assignments</span>
+<span class="" style="">•</span>
+<span class="" style="">Records</span>
+<span class="" style="">•</span>
+<span class="" style="">WriteUps</span>
+</div>
+</div>
+<!-- Background Image Replacement for Whimsical Feel if icons aren't enough -->
+<div class="hidden">
+<img data-alt="Abstract vibrant orange background with floating whimsical book illustrations" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFagXxJBMBDBEqjMWeFWSrx3xxIE6Z9YyWlRTFRWiS_sEzHiGcAx4Eknw3MfJTiza-CUKy838_x6axCckgL0N3_J3doyX586JSfHPBui4g_fX_qSMRHjvFTHPCj52lYIX0oijPTXoouYLuYwYmRk1PC5vpxvGmVJ5mU04eL2296b5T2CayCBtcXuaAjoSWoIf0HUgkrMjdZx3aEE4SS6lJVzE_TfwAt1zffrvOTrQZmTyymTOUy3KUCh24qwAUQ7-S6i0ooiF4lQg" class="" style="">
+</div>
+</body></html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Login | ScribeCloud</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f48c25",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark min-h-screen flex flex-col">
+<!-- Top Navigation Bar (Modified from Template) -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 md:px-10 py-4 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-3 text-slate-900 dark:text-slate-100">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined !text-2xl" style="">menu_book</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight" style="">AssignMate</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 hover:text-primary text-sm font-medium transition-colors" href="#" style=""><br></a>
+<a class="text-slate-600 hover:text-primary text-sm font-medium transition-colors" href="#" style=""><br></a>
+</div>
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-5 bg-primary/10 text-primary text-sm font-bold hover:bg-primary hover:text-white transition-all" style="">
+<span class="truncate" style="">Join Now</span>
+</button>
+</div>
+</header>
+<!-- Main Content: Whimsical Login Screen -->
+<main class="flex-1 flex items-center justify-center p-6 relative overflow-hidden bg-primary/5">
+<!-- Abstract Whimsical Background Elements -->
+<div class="absolute top-10 left-10 text-primary/20 scale-150 rotate-12">
+<span class="material-symbols-outlined !text-[120px]" style="">auto_stories</span>
+</div>
+<div class="absolute bottom-20 right-10 text-primary/15 -rotate-12">
+<span class="material-symbols-outlined !text-[160px]" style="">edit_note</span>
+</div>
+<div class="absolute top-1/4 right-1/4 text-primary/10 rotate-45">
+<span class="material-symbols-outlined !text-[80px]" style="">ink_pen</span>
+</div>
+<!-- Login Card -->
+<div class="relative w-full max-w-[480px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl shadow-primary/10 p-8 md:p-12 border border-primary/5">
+<div class="flex flex-col items-center text-center gap-6">
+<!-- Mascot/Icon Placeholder -->
+<div class="size-20 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined !text-4xl" style="">rocket_launch</span>
+</div>
+<div class="space-y-2">
+<h1 class="text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight" style="">Welcome to ScribeCloud</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base leading-relaxed" style="">
+                        The whimsical marketplace for student writing services. Ready to start your next chapter?
+                    </p>
+</div>
+<!-- Primary Login Action -->
+<div class="w-full pt-4">
+<button class="group flex w-full items-center justify-center gap-3 rounded-full h-14 border-2 border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-3 text-slate-700 dark:text-slate-200 text-base font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-sm" style="">
+<svg class="h-6 w-6" viewBox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span class="" style="">Continue with Google</span>
+</button>
+</div>
+<!-- Separator -->
+<div class="w-full flex items-center gap-4 py-2">
+<div class="h-[1px] flex-1 bg-slate-100 dark:bg-slate-800"></div>
+<span class="text-slate-400 text-xs font-bold uppercase tracking-widest" style="">or</span>
+<div class="h-[1px] flex-1 bg-slate-100 dark:bg-slate-800"></div>
+</div>
+<div class="w-full space-y-4">
+<button class="w-full h-12 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" style="">
+                        Sign in with email
+                    </button>
+</div>
+<p class="text-slate-400 text-xs leading-relaxed px-4" style="">
+                    By continuing, you agree to our <a class="text-primary hover:underline" href="#" style="">Terms of Service</a> and <a class="text-primary hover:underline" href="#" style="">Privacy Policy</a>.
+                </p>
+</div>
+</div>
+</main>
+<!-- Footer (Modified from Template) -->
+<footer class="flex flex-col gap-6 px-10 py-8 text-center bg-white dark:bg-slate-900 border-t border-primary/10">
+<div class="flex flex-wrap items-center justify-center gap-8">
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="#" style="">Privacy</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="#" style="">Terms</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="#" style="">Contact Support</a>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-slate-400 hover:text-primary transition-colors" href="#" style="">
+<span class="material-symbols-outlined" style="">share</span>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#" style="">
+<span class="material-symbols-outlined" style="">rss_feed</span>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#" style="">
+<span class="material-symbols-outlined" style="">alternate_email</span>
+</a>
+</div>
+<p class="text-slate-400 text-sm" style=""><br></p>
+</footer>
+</body></html>

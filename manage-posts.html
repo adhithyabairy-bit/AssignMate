@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Manage Your Postings | AssignMate</title>
+    <meta name="description"
+        content="Manage your writing service postings on AssignMate. Edit, update, or create new listings.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#f48c25", "background-light": "#f8f7f5", "background-dark": "#221910" },
+                    fontFamily: { "display": ["Plus Jakarta Sans"] },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .fade-in-2 {
+            animation: fadeInUp 0.6s ease-out 0.15s both;
+        }
+
+        .fade-in-3 {
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .row-hover {
+            transition: background 0.2s;
+        }
+
+        .row-hover:hover {
+            background: rgba(244, 140, 37, 0.04);
+        }
+
+        #newPostingModal {
+            display: none;
+        }
+
+        #newPostingModal.open {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+
+    <!-- New Posting Modal -->
+    <div id="newPostingModal" class="fixed inset-0 z-[100] items-center justify-center bg-black/40 backdrop-blur-sm">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-primary/10 w-full max-w-lg mx-4 p-8 relative">
+            <button onclick="window.closeModal()"
+                class="absolute top-4 right-4 size-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-slate-500">close</span>
+            </button>
+            <h2 class="text-2xl font-black text-slate-900 mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">add_circle</span>
+                Create New Posting
+            </h2>
+            <form id="newPostingForm" class="flex flex-col gap-4">
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-bold text-slate-700">Service Title</label>
+                    <input id="newTitle"
+                        class="form-input rounded-xl border-slate-200 bg-slate-50 focus:border-primary focus:ring-primary h-12 px-4 text-sm"
+                        placeholder="e.g. Academic Essay Help" type="text" required>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-bold text-slate-700">Category</label>
+                    <select id="newCategory"
+                        class="form-select rounded-xl border-slate-200 bg-slate-50 focus:border-primary focus:ring-primary h-12 px-4 text-sm">
+                        <option>Writing</option>
+                        <option>Editing</option>
+                        <option>Research</option>
+                        <option>Proofreading</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-bold text-slate-700">Total Price (in Rupees)</label>
+                    <div class="relative w-full">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-bold text-sm">₹</span>
+                        <input id="newPrice"
+                            class="form-input rounded-xl border-slate-200 bg-slate-50 focus:border-primary focus:ring-primary h-12 pl-8 pr-4 text-sm w-full"
+                            placeholder="e.g. 500" type="number" required>
+                    </div>
+                </div>
+                <button type="submit" id="createBtn"
+                    class="mt-2 w-full h-12 rounded-full bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 hover:-translate-y-0.5">
+                    Create Posting
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="layout-container flex h-full grow flex-col">
+        <!-- Header -->
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-10 py-3 sticky top-0 z-50">
+            <div class="flex items-center gap-8">
+                <a href="dashboard" class="flex items-center gap-3 text-primary">
+                    <div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined">edit_note</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight">
+                        AssignMate</h2>
+                </a>
+                <label class="flex flex-col min-w-40 h-10 max-w-64">
+                    <div
+                        class="flex w-full flex-1 items-stretch rounded-full h-full bg-primary/5 border border-primary/10">
+                        <div class="text-primary flex items-center justify-center pl-4">
+                            <span class="material-symbols-outlined text-[20px]">search</span>
+                        </div>
+                        <input
+                            class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:outline-0 focus:ring-0 h-full placeholder:text-slate-400 px-4 pl-2 text-sm font-normal"
+                            placeholder="Search your postings" id="searchInput" oninput="filterPosts()">
+                    </div>
+                </label>
+            </div>
+            <div class="flex flex-1 justify-end gap-6 items-center">
+                <nav class="flex items-center gap-8">
+                    <a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-semibold"
+                        href="dashboard">Dashboard</a>
+                    <a class="text-primary text-sm font-bold" href="manage-posts">Apply To Write</a>
+                    <a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-semibold"
+                        href="all-writers">Find Writers</a>
+                </nav>
+                <div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+                <a href="writer-profile?mine=true" id="userAvatar"
+                    class="size-10 rounded-full border-2 border-primary overflow-hidden shadow-sm bg-primary/20 flex items-center justify-center text-primary cursor-pointer hover:shadow-md transition-all"
+                    title="My Profile">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="max-w-[1200px] mx-auto w-full px-10 py-8">
+            <div class="fade-in flex flex-wrap justify-between items-end gap-4 mb-8">
+                <div class="flex flex-col gap-2">
+                    <h1 class="text-slate-900 dark:text-slate-100 text-4xl font-extrabold leading-tight tracking-tight">
+                        Manage Your Postings</h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-lg font-medium">Update, edit, or remove your
+                        active writing service offers.</p>
+                </div>
+                <button onclick="window.openModal()"
+                    class="flex items-center justify-center gap-2 rounded-full h-12 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/25 hover:scale-105 transition-transform active:scale-95">
+                    <span class="material-symbols-outlined">add_circle</span>
+                    <span>Create New Posting</span>
+                </button>
+            </div>
+
+            <div
+                class="fade-in-2 bg-white dark:bg-slate-900/50 rounded-xl border border-primary/10 overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-primary/5">
+                                <th
+                                    class="px-6 py-4 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">
+                                    Service Title</th>
+                                <th
+                                    class="px-6 py-4 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">
+                                    Category</th>
+                                <th
+                                    class="px-6 py-4 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">
+                                    Price</th>
+                                <th
+                                    class="px-6 py-4 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">
+                                    Status</th>
+                                <th
+                                    class="px-6 py-4 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider text-right">
+                                    Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="postingsTableBody" class="divide-y divide-primary/5">
+                            <tr>
+                                <td colspan="5" class="px-6 py-10 text-center text-slate-400 text-sm">Loading postings…
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div
+                class="fade-in-3 mt-12 p-8 border-2 border-dashed border-primary/10 rounded-xl flex flex-col items-center justify-center text-center bg-primary/[0.02]">
+                <div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4">
+                    <span class="material-symbols-outlined text-3xl">lightbulb</span>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-1">Boost your visibility</h4>
+                <p class="text-slate-500 dark:text-slate-400 max-w-sm mb-6 text-sm">Postings with detailed descriptions
+                    and clear pricing receive 3x more inquiries from clients.</p>
+                <a class="text-primary font-bold text-sm hover:underline" href="#">Learn more about optimization →</a>
+            </div>
+        </main>
+
+        <footer class="mt-auto border-t border-primary/5 py-8 text-center text-slate-400 text-xs">
+            © 2024 AssignMate. All rights reserved. Made for students, by students.
+        </footer>
+    </div>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+        const supabase = createClient(
+            'https://pgdusecpgobhrfpuskbo.supabase.co',
+            'sb_publishable_7fJPiO0hStsCZpHopsZ7hw_EB4aoNM2'
+        );
+
+        let postings = [];
+        let currentUserId = null;
+
+        async function initSession() {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session?.user) {
+                currentUserId = session.user.id;
+                renderUserAvatar(session.user);
+            }
+            loadPostings();
+        }
+
+        function renderUserAvatar(user) {
+            const el = document.getElementById('userAvatar');
+            if (!el) return;
+            const photoUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture;
+            const name = user.user_metadata?.full_name || user.email || '';
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || '?';
+            if (photoUrl) {
+                el.innerHTML = `<img src="${photoUrl}" class="w-full h-full object-cover" alt="Profile">`;
+            } else {
+                el.innerHTML = `<span class="font-black text-sm">${initials}</span>`;
+            }
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('postingsTableBody');
+            if (!data.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-12 text-center text-slate-400 text-sm">No postings yet. Create your first one!</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = data.map(post => {
+                const sc = post.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700';
+                const dc = post.status === 'active' ? 'bg-green-500' : 'bg-orange-500';
+                const sl = post.status === 'active' ? 'Active' : 'Draft';
+                const ua = post.updated_at ? new Date(post.updated_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'Recently';
+
+                if (post._editing) {
+                    return `<tr class="bg-primary/5 ring-2 ring-primary/20 ring-inset">
+            <td class="px-6 py-6" colspan="5">
+              <div class="flex flex-col gap-6">
+                <div class="flex items-center justify-between border-b border-primary/10 pb-4">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">edit_square</span>
+                    <h3 class="font-bold text-slate-900">Editing: ${post.title}</h3>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${sc}">
+                    <span class="size-1.5 rounded-full ${dc}"></span>${sl}
+                  </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold text-slate-700">Service Title</label>
+                    <input id="editTitle_${post.id}" value="${post.title}" class="form-input rounded-xl border-primary/20 bg-white focus:ring-primary focus:border-primary h-11 px-4 text-sm">
+                  </div>
+                  <div class="flex flex-col gap-6">
+                    <div class="flex flex-col gap-2">
+                      <label class="text-sm font-bold text-slate-700">Status</label>
+                      <select id="editStatus_${post.id}" class="form-select rounded-xl border-primary/20 bg-white focus:ring-primary focus:border-primary h-11">
+                        <option value="active" ${post.status === 'active' ? 'selected' : ''}>Active</option>
+                        <option value="draft"  ${post.status === 'draft' ? 'selected' : ''}>Draft</option>
+                      </select>
+                    </div>
+                    <div class="flex justify-end items-center gap-4 mt-auto">
+                      <button onclick="window.cancelEdit('${post.id}')" class="px-6 py-2.5 text-sm font-bold text-slate-500 hover:text-slate-800 transition-colors">Cancel</button>
+                      <button onclick="window.saveEdit('${post.id}')" class="px-8 py-2.5 text-sm font-bold bg-primary text-white rounded-full shadow-md hover:shadow-lg transition-all">Save Changes</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>`;
+                }
+
+                return `<tr class="row-hover transition-colors group">
+          <td class="px-6 py-5">
+            <div class="font-bold text-slate-900">${post.title}</div>
+            <div class="text-xs text-slate-400 mt-0.5">Updated ${ua}</div>
+          </td>
+          <td class="px-6 py-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">${post.category}</span>
+          </td>
+          <td class="px-6 py-5 font-bold text-primary">₹${post.price}</td>
+          <td class="px-6 py-5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${sc}">
+              <span class="size-1.5 rounded-full ${dc}"></span>${sl}
+            </span>
+          </td>
+          <td class="px-6 py-5 text-right">
+            <div class="flex justify-end gap-2">
+              <button onclick="window.editPost('${post.id}')" class="size-9 rounded-full flex items-center justify-center bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button onclick="window.deletePost('${post.id}')" class="size-9 rounded-full flex items-center justify-center bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>`;
+            }).join('');
+        }
+
+        async function loadPostings() {
+            if (currentUserId) {
+                const { data } = await supabase.from('postings').select('*').eq('user_id', currentUserId).order('created_at', { ascending: false });
+                postings = (data || []).map(p => ({ ...p, _editing: false }));
+            } else {
+                postings = [
+                    { id: '1', title: 'Academic Essay Help', category: 'Writing', price: '1250', status: 'active', updated_at: new Date().toISOString(), _editing: false },
+                    { id: '2', title: 'Creative Storytelling', category: 'Writing', price: '750', status: 'draft', updated_at: new Date().toISOString(), _editing: false },
+                ];
+            }
+            renderTable(postings);
+        }
+
+        window.filterPosts = () => {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            renderTable(postings.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
+        };
+        window.openModal = () => document.getElementById('newPostingModal').classList.add('open');
+        window.closeModal = () => document.getElementById('newPostingModal').classList.remove('open');
+        window.editPost = (id) => { postings = postings.map(p => ({ ...p, _editing: String(p.id) === String(id) })); renderTable(postings); };
+        window.cancelEdit = () => { postings = postings.map(p => ({ ...p, _editing: false })); renderTable(postings); };
+
+        window.saveEdit = async (id) => {
+            const newTitle = document.getElementById('editTitle_' + id)?.value;
+            const newStatus = document.getElementById('editStatus_' + id)?.value;
+            if (currentUserId) {
+                const { error } = await supabase.from('postings').update({ title: newTitle, status: newStatus, updated_at: new Date().toISOString() }).eq('id', id);
+                if (error) { alert('Save error: ' + error.message); return; }
+            }
+            postings = postings.map(p => String(p.id) === String(id) ? { ...p, title: newTitle, status: newStatus, _editing: false } : { ...p, _editing: false });
+            renderTable(postings);
+        };
+
+        window.deletePost = async (id) => {
+            if (!confirm('Delete this posting?')) return;
+            if (currentUserId) {
+                const { error } = await supabase.from('postings').delete().eq('id', id);
+                if (error) { alert('Delete error: ' + error.message); return; }
+            }
+            postings = postings.filter(p => String(p.id) !== String(id));
+            renderTable(postings);
+        };
+
+        document.getElementById('newPostingModal').addEventListener('click', e => { if (e.target === e.currentTarget) window.closeModal(); });
+
+        document.getElementById('newPostingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('newTitle').value;
+            const category = document.getElementById('newCategory').value;
+            const price = document.getElementById('newPrice').value;
+            const btn = document.getElementById('createBtn');
+            btn.disabled = true; btn.textContent = 'Saving…';
+
+            if (currentUserId) {
+                const { data, error } = await supabase.from('postings')
+                    .insert({ user_id: currentUserId, title, category, price: parseFloat(price), status: 'active' })
+                    .select().single();
+
+                if (error) { alert('Create error: ' + error.message); btn.disabled = false; btn.textContent = 'Create Posting'; return; }
+                postings.unshift({ ...data, _editing: false });
+            } else {
+                alert("Please sign in to save your postings permanently!");
+                let newPost = { id: Date.now().toString(), title, category, price, status: 'active', updated_at: new Date().toISOString(), _editing: false };
+                postings.unshift(newPost);
+            }
+
+            window.closeModal();
+            renderTable(postings);
+            e.target.reset();
+            btn.disabled = false; btn.textContent = 'Create Posting';
+        });
+
+        initSession();
+    </script>
+</body>
+
+</html>

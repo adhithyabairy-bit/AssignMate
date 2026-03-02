@@ -1,0 +1,202 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Manage Your Postings | StudentWrite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f48c25",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="">edit_note</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight" style="">AssignMate</h2>
+</div>
+<label class="flex flex-col min-w-40 h-10 max-w-64" style="">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full bg-primary/5 border border-primary/10">
+<div class="text-primary flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-[20px]" style="">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:outline-0 focus:ring-0 h-full placeholder:text-slate-400 px-4 pl-2 text-sm font-normal" placeholder="Search your postings" value="">
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-semibold" href="#" style="">Dashboard</a>
+<a class="text-primary text-sm font-bold" href="#" style="">Apply To Writer</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-semibold" href="#" style="">FInd Writer</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-semibold" href="#" style="">Manage Posts</a>
+</nav>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+<button class="flex items-center justify-center rounded-full size-10 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all" style="">
+<span class="material-symbols-outlined text-[22px]" style="">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="User profile avatar with friendly student illustration" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBUb-N53FYi_ERAj5OC1QGx0qg1vcu07ro4uF43Nkm6jzPJf1QksQBnIsQY84-SVR7UN6LlnyZrG16LwNilllo2GvLWEjj9zI4BZexycx4g4xHELhEz1PpG2qlaf3101jfOCmxEAceKuMmwOtcg04iwnOF875GEKWQYFkA9VuZ-nwDtAIz8T9ztGnpBc1172R9Ez-kf9_9q2TP8TX14dtvJxTouGcFu50-Lkf9NvetMcSEgyFtcBE32ZVYTpz-EFN3f-9HpAZqbZxk\&quot;&quot;);"></div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto w-full px-10 py-8">
+<div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-slate-900 dark:text-slate-100 text-4xl font-extrabold leading-tight tracking-tight" style="">Manage Your Postings</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg font-medium" style="">Update, edit, or remove your active writing service offers.</p>
+</div>
+<button class="flex items-center justify-center gap-2 rounded-full h-12 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/25 hover:scale-105 transition-transform active:scale-95" style="">
+<span class="material-symbols-outlined" style="">add_circle</span>
+<span class="" style="">Create New Posting</span>
+</button>
+</div>
+<div class="bg-white dark:bg-slate-900/50 rounded-xl border border-primary/10 overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-primary/5">
+<th class="px-6 py-4 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider" style="">Service Title</th>
+<th class="px-6 py-4 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider" style="">Category</th>
+<th class="px-6 py-4 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider" style="">Price</th>
+<th class="px-6 py-4 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider" style="">Status</th>
+<th class="px-6 py-4 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider text-right" style="">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5" style="">
+<div class="font-bold text-slate-900 dark:text-slate-100" style="">Academic Essay Help</div>
+<div class="text-xs text-slate-400 mt-0.5" style="">Last updated 2 days ago</div>
+</td>
+<td class="px-6 py-5" style="">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400" style="">Writing</span>
+</td>
+<td class="px-6 py-5 font-bold text-primary" style="">$25/hr</td>
+<td class="px-6 py-5" style="">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700" style="">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-5 text-right" style="">
+<div class="flex justify-end gap-2">
+<button class="size-9 rounded-full flex items-center justify-center bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all" style="">
+<span class="material-symbols-outlined text-[18px]" style="">edit</span>
+</button>
+<button class="size-9 rounded-full flex items-center justify-center bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all" style="">
+<span class="material-symbols-outlined text-[18px]" style="">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-5" style="">
+<div class="font-bold text-slate-900 dark:text-slate-100" style="">Resume Polishing</div>
+<div class="text-xs text-slate-400 mt-0.5" style="">Last updated 5 days ago</div>
+</td>
+<td class="px-6 py-5" style="">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400" style="">Editing</span>
+</td>
+<td class="px-6 py-5 font-bold text-primary" style="">$40/item</td>
+<td class="px-6 py-5" style="">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700" style="">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-5 text-right" style="">
+<div class="flex justify-end gap-2">
+<button class="size-9 rounded-full flex items-center justify-center bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all" style="">
+<span class="material-symbols-outlined text-[18px]" style="">edit</span>
+</button>
+<button class="size-9 rounded-full flex items-center justify-center bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all" style="">
+<span class="material-symbols-outlined text-[18px]" style="">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="bg-primary/5 ring-2 ring-primary/20 ring-inset">
+<td class="px-6 py-6" colspan="5" style="">
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between border-b border-primary/10 pb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="">edit_square</span>
+<h3 class="font-bold text-slate-900 dark:text-slate-100" style="">Editing: Creative Storytelling</h3>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700" style="">
+<span class="size-1.5 rounded-full bg-orange-500"></span>
+                                            Draft
+                                        </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300" style="">Service Description</label>
+<textarea class="form-textarea w-full rounded-xl border-primary/20 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-primary focus:border-primary min-h-[120px]" placeholder="Describe your writing service...">I specialize in crafting compelling narratives for short stories and fiction projects. My style is whimsical and engaging, perfect for children's books or creative blogs.</textarea>
+</div>
+<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300" style="">Pricing Model</label>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold" style="">₹</span>
+<input class="form-input w-full pl-8 rounded-xl border-primary/20 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary" type="number" value="15">
+</div>
+<select class="form-select rounded-xl border-primary/20 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary">
+<option>per page</option>
+<option>per hour</option>
+<option>per item</option>
+<option>per word</option>
+</select>
+</div>
+</div>
+<div class="flex justify-end items-center gap-4 mt-auto">
+<button class="px-6 py-2.5 text-sm font-bold text-slate-500 hover:text-slate-800 transition-colors" style="">Cancel</button>
+<button class="px-8 py-2.5 text-sm font-bold bg-primary text-white rounded-full shadow-md shadow-primary/20 hover:shadow-lg transition-all" style="">Save Changes</button>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-12 p-8 border-2 border-dashed border-primary/10 rounded-xl flex flex-col items-center justify-center text-center bg-primary/[0.02]">
+<div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-3xl" style="">lightbulb</span>
+</div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-1" style="">Boost your visibility</h4>
+<p class="text-slate-500 dark:text-slate-400 max-w-sm mb-6 text-sm" style="">Postings with detailed descriptions and clear pricing receive 3x more inquiries from clients.</p>
+<a class="text-primary font-bold text-sm hover:underline" href="#" style="">Learn more about optimization →</a>
+</div>
+</main>
+<footer class="mt-auto border-t border-primary/5 py-8 text-center text-slate-400 text-xs">
+        © 2024 StudentWrite Marketplace. All rights reserved. Made for students, by students.
+    </footer>
+</div>
+
+</body></html>

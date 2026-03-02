@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Writer's Playground | AssignMate</title>
+    <meta name="description"
+        content="AssignMate Dashboard – Apply to write or find the best writers for your academic needs.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#f48c25", "background-light": "#fdfaf7", "background-dark": "#221910" },
+                    fontFamily: { "display": ["Plus Jakarta Sans", "sans-serif"] },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .whimsical-bg {
+            background-image: radial-gradient(circle at 20% 30%, rgba(244, 140, 37, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(244, 140, 37, 0.05) 0%, transparent 20%);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .fade-in-2 {
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .fade-in-3 {
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(244, 140, 37, 0.12);
+        }
+
+        #notifPanel {
+            display: none;
+        }
+
+        #notifPanel.open {
+            display: block;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen whimsical-bg">
+    <div class="layout-container flex h-full grow flex-col">
+
+        <!-- Notification Panel -->
+        <div id="notifPanel"
+            class="fixed top-[68px] right-6 z-[200] w-80 bg-white rounded-xl shadow-2xl border border-primary/10 overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-primary/10">
+                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-lg">notifications</span> Notifications
+                </h3>
+                <button onclick="closeNotif()" class="text-slate-400 hover:text-slate-700 transition-colors">
+                    <span class="material-symbols-outlined text-lg">close</span>
+                </button>
+            </div>
+            <div id="notifList" class="divide-y divide-slate-50 max-h-80 overflow-y-auto">
+                <div class="px-5 py-4 flex gap-3 hover:bg-primary/5 transition-colors cursor-pointer">
+                    <div class="size-9 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-green-600 text-base">check_circle</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-800">Welcome to AssignMate! 🎉</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Start by completing your profile or browsing writers.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 py-4 flex gap-3 hover:bg-primary/5 transition-colors cursor-pointer">
+                    <div class="size-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-primary text-base">edit_note</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-800">Apply to Write</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Share your skills and start earning from assignments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="px-5 py-3 bg-slate-50 text-center">
+                <button class="text-xs font-bold text-primary hover:underline">Mark all as read</button>
+            </div>
+        </div>
+
+        <!-- Top Navigation Bar -->
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-primary/10 px-6 py-4 lg:px-20 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+            <div class="flex items-center gap-8">
+                <a href="index" class="flex items-center gap-3 text-primary">
+                    <div class="size-10 bg-primary/20 rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-2xl">auto_stories</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-slate-100 text-xl font-extrabold tracking-tight">AssignMate</h2>
+                </a>
+                <div class="hidden md:flex items-center gap-2">
+                    <label class="flex flex-col min-w-40 !h-10 max-w-64">
+                        <div
+                            class="flex w-full flex-1 items-stretch rounded-full h-full bg-primary/5 border border-primary/10">
+                            <div class="text-primary/60 flex items-center justify-center pl-4">
+                                <span class="material-symbols-outlined text-lg">search</span>
+                            </div>
+                            <input
+                                class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 text-sm placeholder:text-primary/40"
+                                placeholder="Search writers..." value="">
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex flex-1 justify-end gap-6 items-center">
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a class="text-primary font-bold text-sm" href="dashboard">Dashboard</a>
+                    <a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors"
+                        href="manage-posts">Apply To Write</a>
+                    <a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors"
+                        href="all-writers">Find Writers</a>
+                </nav>
+                <div class="flex gap-3 items-center">
+                    <!-- Notification Bell -->
+                    <button id="notifBtn" onclick="toggleNotif()"
+                        class="relative flex items-center justify-center rounded-full size-10 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="absolute top-1.5 right-1.5 size-2 rounded-full bg-red-500"></span>
+                    </button>
+                    <!-- User Avatar -->
+                    <a href="writer-profile?mine=true" id="userAvatar"
+                        class="size-10 rounded-full border-2 border-primary overflow-hidden shadow-sm bg-primary/20 flex items-center justify-center text-primary cursor-pointer hover:shadow-md transition-all"
+                        title="My Profile">
+                        <span class="material-symbols-outlined">person</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-[1200px] mx-auto w-full px-6 py-10">
+            <!-- Welcome Header -->
+            <div class="fade-in mb-10">
+                <h1 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tight mb-3">
+                    Writer's Playground 🖋️</h1>
+                <p id="welcomeMsg" class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl">The most whimsical
+                    marketplace for academic excellence and creative storytelling.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Section A: Apply to Write -->
+                <section class="fade-in-2 lg:col-span-5 space-y-6">
+                    <div
+                        class="bg-white dark:bg-background-dark/40 border border-primary/10 rounded-xl p-8 shadow-xl shadow-primary/5 relative overflow-hidden card-hover">
+                        <div class="absolute -top-10 -right-10 size-40 bg-primary/5 rounded-full blur-3xl"></div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <span
+                                class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">edit_note</span>
+                            <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Apply to Write</h2>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 bg-primary/5 rounded-xl border border-primary/10">
+                                <div id="applyAvatar"
+                                    class="size-12 rounded-full overflow-hidden shrink-0 border-2 border-white bg-primary/20 flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined">person</span>
+                                </div>
+                                <div class="flex-1">
+                                    <textarea id="writeDescription"
+                                        class="w-full min-h-[140px] bg-transparent border-none focus:ring-0 p-0 text-slate-700 placeholder:text-slate-400 text-base resize-none"
+                                        placeholder="Describe your writing magic... (e.g., Essay expert, Fiction lover, Niche research)"></textarea>
+                                    <div class="flex items-center gap-2 mt-2 pt-4 border-t border-primary/10">
+                                        <button class="p-2 text-slate-400 hover:text-primary transition-colors"><span
+                                                class="material-symbols-outlined text-[20px]">format_bold</span></button>
+                                        <button class="p-2 text-slate-400 hover:text-primary transition-colors"><span
+                                                class="material-symbols-outlined text-[20px]">format_italic</span></button>
+                                        <button class="p-2 text-slate-400 hover:text-primary transition-colors"><span
+                                                class="material-symbols-outlined text-[20px]">attach_file</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex flex-col gap-2">
+                                    <label class="text-sm font-bold text-slate-600 dark:text-slate-400 ml-1">Full
+                                        Name</label>
+                                    <input id="writerName"
+                                        class="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-primary/20 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-semibold text-sm"
+                                        placeholder="e.g. Alex Penman" type="text">
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <label class="text-sm font-bold text-slate-600 dark:text-slate-400 ml-1">Mobile
+                                        Number</label>
+                                    <input id="writerPhone"
+                                        class="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-primary/20 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-semibold text-sm"
+                                        placeholder="+91 9876543210" type="text" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm font-bold text-slate-600 dark:text-slate-400 ml-1">Your Rate (in
+                                    Rupees)</label>
+                                <div class="flex items-center gap-3">
+                                    <div class="relative flex-1">
+                                        <span
+                                            class="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-black text-base">₹</span>
+                                        <input id="writerRate"
+                                            class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 border border-primary/20 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-semibold text-lg"
+                                            placeholder="e.g. 1500" type="number" min="1">
+                                    </div>
+                                    <button id="applyBtn" onclick="submitApplication()"
+                                        class="bg-primary text-white px-8 py-3 rounded-xl font-bold hover:brightness-110 transition-all shadow-lg shadow-primary/20 flex items-center gap-2 hover:-translate-y-0.5">
+                                        Apply <span class="material-symbols-outlined text-sm">send</span>
+                                    </button>
+                                    <button id="deleteWriterBtn" onclick="window.deleteWriterProfile()"
+                                        class="hidden bg-red-50 text-red-500 px-6 py-3 rounded-xl font-bold hover:bg-red-500 hover:text-white transition-all shadow-sm flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-[20px]">delete_forever</span>
+                                        Delete Profile
+                                    </button>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1 ml-1 italic">Enter your total charge in ₹ — e.g.
+                                    ₹1500 per assignment.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Writer Protection Banner -->
+                    <div
+                        class="bg-primary/10 rounded-xl p-6 border border-primary/20 flex items-center justify-between card-hover cursor-pointer">
+                        <div class="flex gap-4 items-center">
+                            <span class="material-symbols-outlined text-3xl text-primary">verified_user</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-slate-100">Writer Protection</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Escrow payments for every project.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="material-symbols-outlined text-primary/40">arrow_forward</span>
+                    </div>
+                </section>
+
+                <!-- Section B: Browse Writers -->
+                <section id="writers" class="fade-in-3 lg:col-span-7">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">group</span>
+                            <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Top Rated Writers</h2>
+                        </div>
+                        <a href="all-writers"
+                            class="text-primary font-semibold text-sm hover:underline flex items-center gap-1">
+                            View All <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                    <div id="writersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Loaded by JS -->
+                    </div>
+                    <div id="noWriters" class="hidden py-16 text-center">
+                        <div
+                            class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mx-auto mb-4">
+                            <span class="material-symbols-outlined text-3xl">group_off</span>
+                        </div>
+                        <h3 class="font-bold text-slate-700 mb-1">No writers yet</h3>
+                        <p class="text-slate-400 text-sm">Writers will appear here once they apply and create a profile.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="mt-auto py-6 text-center text-slate-400 text-xs border-t border-primary/5">
+            <p>© 2024 AssignMate. Made with ✨ for students everywhere.</p>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+        const supabase = createClient(
+            'https://pgdusecpgobhrfpuskbo.supabase.co',
+            'sb_publishable_7fJPiO0hStsCZpHopsZ7hw_EB4aoNM2'
+        );
+
+        // ── Session (persisted automatically by Supabase) ──────────────────────────
+        let currentUser = null;
+
+        async function initSession() {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session?.user) {
+                currentUser = session.user;
+
+                // SYNC PROFILE: Ensure Name and Avatar are in 'profiles' table
+                const metaName = currentUser.user_metadata?.full_name || currentUser.email?.split('@')[0] || '';
+                const metaAvatar = currentUser.user_metadata?.avatar_url || currentUser.user_metadata?.picture || null;
+
+                // Update local UI immediately
+                renderUserAvatar(currentUser);
+
+                const { data: profile } = await supabase.from('profiles').select('*').eq('id', currentUser.id).single();
+                if (!profile || (metaAvatar && !profile.avatar_url)) {
+                    const initials = metaName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+                    await supabase.from('profiles').upsert({
+                        id: currentUser.id,
+                        full_name: profile?.full_name || metaName,
+                        avatar_url: profile?.avatar_url || metaAvatar,
+                        avatar_initials: profile?.avatar_initials || initials,
+                        updated_at: new Date().toISOString()
+                    });
+                }
+
+                const displayName = profile?.full_name || metaName;
+                document.getElementById('welcomeMsg').textContent =
+                    `Welcome back, ${displayName}! 👋 The whimsical marketplace for academic excellence.`;
+
+                // Check if they are a writer already
+                const { data: writer } = await supabase.from('writers').select('*').eq('user_id', currentUser.id).single();
+                if (writer) {
+                    document.getElementById('deleteWriterBtn').classList.remove('hidden');
+                    document.getElementById('applyBtn').textContent = 'Update Profile';
+                    document.getElementById('writeDescription').value = writer.bio || '';
+                    document.getElementById('writerRate').value = writer.price || '';
+                    document.getElementById('writerPhone').value = profile?.phone || '';
+                    document.getElementById('writerName').value = profile?.full_name || metaName;
+                } else {
+                    // Pre-fill for new application
+                    document.getElementById('writerName').value = profile?.full_name || metaName;
+                    document.getElementById('writerPhone').value = profile?.phone || '';
+                }
+            }
+            loadWriters();
+        }
+
+        // Listen for auth state changes (Google OAuth redirect)
+        supabase.auth.onAuthStateChange((event, session) => {
+            if (session?.user) {
+                currentUser = session.user;
+                renderUserAvatar(currentUser);
+            }
+        });
+
+        function renderUserAvatar(user) {
+            const avatarEl = document.getElementById('userAvatar');
+            const applyAvatarEl = document.getElementById('applyAvatar');
+            const photoUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture;
+            const name = user.user_metadata?.full_name || user.email || '';
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || '?';
+
+            if (photoUrl) {
+                avatarEl.innerHTML = `<img src="${photoUrl}" class="w-full h-full object-cover" alt="Profile" onerror="this.parentElement.innerHTML='<span class=material-symbols-outlined>person</span>'">`;
+                applyAvatarEl.innerHTML = `<img src="${photoUrl}" class="w-full h-full object-cover" alt="Profile">`;
+            } else {
+                avatarEl.innerHTML = `<span class="font-black text-sm">${initials}</span>`;
+                applyAvatarEl.innerHTML = `<span class="font-black text-sm">${initials}</span>`;
+            }
+        }
+
+        // ── Load Writers from Supabase ──────────────────────────────────────────────
+        async function loadWriters() {
+            const { data: writers, error } = await supabase
+                .from('writers')
+                .select('*, profiles(full_name, avatar_initials, avatar_gradient, avatar_color, avatar_url)')
+                .order('rating', { ascending: false })
+                .limit(4);
+
+            const grid = document.getElementById('writersGrid');
+            const noWriters = document.getElementById('noWriters');
+
+            if (error || !writers || writers.length === 0) {
+                grid.classList.add('hidden');
+                noWriters.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            noWriters.classList.add('hidden');
+            grid.innerHTML = writers.map(w => {
+                const name = w.profiles?.full_name || 'Anonymous Writer';
+                const initials = w.profiles?.avatar_initials || name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+                const gradient = w.profiles?.avatar_gradient || 'from-orange-200 to-orange-100';
+                const color = w.profiles?.avatar_color || 'text-orange-600';
+                const photoUrl = w.profiles?.avatar_url;
+                const avatarHtml = photoUrl
+                    ? `<img src="${photoUrl}" class="w-full h-full object-cover">`
+                    : `<span class="font-black text-xl">${initials}</span>`;
+                const tags = (w.tags || []).slice(0, 3);
+                return `
+        <a href="writer-profile?id=${w.id}"
+          class="block group bg-white dark:bg-background-dark/40 border border-primary/10 rounded-xl p-5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 transition-all cursor-pointer card-hover">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-4">
+              <div class="size-14 rounded-full border-2 border-primary/30 p-1 group-hover:border-primary transition-colors bg-gradient-to-br ${gradient} flex items-center justify-center ${color} shrink-0 overflow-hidden">
+                ${avatarHtml}
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-lg">${name}</h3>
+                <div class="flex items-center gap-1 text-primary">
+                  <span class="material-symbols-outlined text-sm">star</span>
+                  <span class="text-sm font-bold">${(w.rating || 0).toFixed(1)}</span>
+                  <span class="text-slate-400 font-normal text-xs ml-1">(${w.jobs_count || 0} jobs)</span>
+                </div>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Rate</p>
+              <p class="text-xl font-black text-primary">₹${Number(w.price || 0).toLocaleString('en-IN')}</p>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 line-clamp-2">${w.bio || 'No bio yet.'}</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            ${tags.map(t => `<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full">${t}</span>`).join('')}
+          </div>
+        </a>`;
+            }).join('');
+        }
+
+        // ── Apply to Write ──────────────────────────────────────────────────────────
+        window.submitApplication = async function () {
+            if (!currentUser) {
+                alert('Please sign in to apply as a writer.');
+                window.location.href = 'login.html';
+                return;
+            }
+            const bio = document.getElementById('writeDescription').value.trim();
+            const price = parseFloat(document.getElementById('writerRate').value);
+            const name = document.getElementById('writerName').value.trim();
+            const phone = document.getElementById('writerPhone').value.trim();
+
+            if (!bio || !price || !name || !phone) { alert('Please fill in your Name, Contact Number, Bio, and Rate.'); return; }
+
+            const btn = document.getElementById('applyBtn');
+            btn.disabled = true; btn.textContent = 'Submitting…';
+
+            // Save Name & Phone & Avatar
+            const metaAvatar = currentUser.user_metadata?.avatar_url || currentUser.user_metadata?.picture || null;
+            const { error: profileError } = await supabase.from('profiles').update({
+                full_name: name,
+                phone: phone,
+                avatar_url: metaAvatar
+            }).eq('id', currentUser.id);
+
+            if (profileError) {
+                alert('Profile updating error: ' + profileError.message);
+                btn.disabled = false; btn.textContent = 'Apply';
+                return;
+            }
+
+            const { error } = await supabase.from('writers').upsert({
+                user_id: currentUser.id,
+                bio,
+                price,
+                updated_at: new Date().toISOString()
+            }, { onConflict: 'user_id' });
+
+            btn.disabled = false;
+            btn.innerHTML = 'Apply <span class="material-symbols-outlined text-sm">send</span>';
+
+            if (error) { alert('Error: ' + error.message); return; }
+            alert('✅ Profile updated! You now appear in the writers list.');
+            initSession(); // Refresh
+            loadWriters();
+        };
+
+        window.deleteWriterProfile = async function () {
+            if (!currentUser) return;
+            if (!confirm('Are you absolutely sure you want to delete your writer profile? This will hide you from the find writers page.')) return;
+
+            const btn = document.getElementById('deleteWriterBtn');
+            btn.disabled = true; btn.textContent = 'Deleting…';
+
+            const { error } = await supabase.from('writers').delete().eq('user_id', currentUser.id);
+
+            if (error) {
+                alert('Delete error: ' + error.message);
+                btn.disabled = false; btn.textContent = 'Delete Profile';
+                return;
+            }
+
+            alert('Writer profile deleted successfully.');
+            // Reset form
+            document.getElementById('writeDescription').value = '';
+            document.getElementById('writerRate').value = '';
+            document.getElementById('applyBtn').textContent = 'Apply';
+            btn.classList.add('hidden');
+            btn.disabled = false; btn.textContent = 'Delete Profile';
+            loadWriters();
+        };
+
+        // ── Notifications ───────────────────────────────────────────────────────────
+        window.toggleNotif = () => document.getElementById('notifPanel').classList.toggle('open');
+        window.closeNotif = () => document.getElementById('notifPanel').classList.remove('open');
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#notifPanel') && !e.target.closest('#notifBtn')) {
+                window.closeNotif();
+            }
+        });
+
+        initSession();
+    </script>
+</body>
+
+</html>

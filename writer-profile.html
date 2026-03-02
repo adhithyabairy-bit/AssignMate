@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Writer Profile | AssignMate</title>
+    <!-- Anti-cache meta tags -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#f48c25", "background-light": "#f8f7f5", "background-dark": "#221910" },
+                    fontFamily: { "display": ["Plus Jakarta Sans"] },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .star-active {
+            color: #f48c25;
+            fill: #f48c25;
+        }
+
+        .star-inactive {
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="layout-container flex h-full grow flex-col">
+        <!-- Header -->
+        <header
+            class="flex items-center justify-between border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-10 py-3 sticky top-0 z-50">
+            <div class="flex items-center gap-8">
+                <a href="dashboard" class="flex items-center gap-3 text-primary">
+                    <div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined">edit_note</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold">AssignMate</h2>
+                </a>
+            </div>
+            <div class="flex items-center gap-6">
+                <nav class="flex items-center gap-6">
+                    <a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-semibold"
+                        href="dashboard">Dashboard</a>
+                    <a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-semibold"
+                        href="all-writers">Find Writers</a>
+                </nav>
+                <a href="writer-profile?mine=true" id="headerAvatar"
+                    class="size-10 rounded-full border-2 border-primary overflow-hidden shadow-sm bg-primary/20 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="max-w-[1000px] mx-auto w-full px-10 py-12">
+            <!-- Loading State -->
+            <div id="loadingState" class="flex flex-col items-center justify-center py-20 gap-4">
+                <div class="size-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+                <p class="text-slate-400 font-medium italic">Finding this magical writer...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState"
+                class="hidden flex flex-col items-center justify-center py-20 text-center animate-in fade-in duration-300">
+                <div
+                    class="size-20 rounded-full bg-red-50 flex items-center justify-center text-red-500 mb-6 border-2 border-red-100">
+                    <span class="material-symbols-outlined text-4xl">warning</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">Oops! Something went wrong</h2>
+                <p id="errorMsg" class="text-slate-500 max-w-md mb-8">Could not find this writer profile.</p>
+                <div class="flex gap-4">
+                    <a href="all-writers"
+                        class="px-8 py-3 bg-primary text-white rounded-full font-bold shadow-lg shadow-primary/25 hover:-translate-y-0.5 transition-all">Explore
+                        Writers</a>
+                    <a href="dashboard"
+                        class="px-8 py-3 bg-slate-100 text-slate-600 rounded-full font-bold hover:bg-slate-200 transition-all">Go
+                        Home</a>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div id="profileView" class="hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-3xl border border-primary/10 overflow-hidden shadow-2xl shadow-primary/5">
+                    <!-- Banner -->
+                    <div
+                        class="h-48 bg-gradient-to-r from-primary/20 via-orange-50 to-orange-100 dark:from-primary/10 dark:via-background-dark/50 dark:to-background-dark relative">
+                        <div id="ownerActions" class="hidden absolute top-6 right-6">
+                            <button onclick="window.deleteMyProfile()"
+                                class="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-xl font-bold text-sm hover:bg-black transition-all shadow-lg hover:scale-105 active:scale-95">
+                                <span class="material-symbols-outlined text-sm">delete_forever</span>
+                                Unlist Profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="px-10 pb-12 relative">
+                        <!-- Profile Header -->
+                        <div class="flex flex-col md:flex-row gap-8 -mt-16 items-end md:items-center">
+                            <div id="profileAvatar"
+                                class="size-32 rounded-3xl bg-white dark:bg-slate-800 border-4 border-white dark:border-slate-900 shadow-xl flex items-center justify-center text-4xl font-black text-primary overflow-hidden transition-all duration-300">
+                                <!-- Initials or Image -->
+                            </div>
+                            <div class="flex-1">
+                                <h1 id="profileName"
+                                    class="text-4xl font-extrabold text-slate-900 dark:text-slate-100 mb-2 tracking-tight">
+                                    Loading...</h1>
+                                <div class="flex flex-wrap items-center gap-6">
+                                    <div
+                                        class="flex items-center gap-2 text-primary bg-primary/5 py-1 px-3 rounded-full border border-primary/10">
+                                        <span class="material-symbols-outlined !text-xl">grade</span>
+                                        <span id="profileRating" class="font-bold text-lg">0.0</span>
+                                        <span class="text-slate-400 font-normal text-sm">/ 5.0 Global</span>
+                                    </div>
+                                    <div class="h-4 w-px bg-slate-200"></div>
+                                    <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400 font-medium">
+                                        <span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+                                        Verified Expert Writer
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">
+                                    Standard Rate</p>
+                                <p id="profilePrice" class="text-3xl font-black text-primary">₹0</p>
+                            </div>
+                        </div>
+
+                        <!-- Bio & details -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 mt-12">
+                            <div class="lg:col-span-2 space-y-10">
+                                <div
+                                    class="p-8 bg-slate-50 dark:bg-slate-800/20 rounded-2xl border border-slate-100 dark:border-slate-800/50 shadow-inner">
+                                    <h3
+                                        class="text-xl font-bold mb-4 flex items-center gap-2 text-slate-800 dark:text-slate-200">
+                                        <span class="material-symbols-outlined text-primary">description</span>
+                                        Writing Portfolio & Bio
+                                    </h3>
+                                    <p id="profileBio"
+                                        class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed whitespace-pre-wrap italic">
+                                        Loading amazing biography...
+                                    </p>
+                                </div>
+
+                                <!-- Rating Section -->
+                                <div
+                                    class="p-8 rounded-2xl bg-white dark:bg-slate-900 border-2 border-primary/10 shadow-lg">
+                                    <h4 class="text-lg font-bold mb-2">How was this writer?</h4>
+                                    <p class="text-sm text-slate-500 mb-6">Contribute to the AssignMate community by
+                                        rating this writer.</p>
+                                    <div class="flex flex-wrap items-center gap-6">
+                                        <div class="flex items-center gap-1" id="starRating">
+                                            <button onclick="window.submitRating(1)"
+                                                class="star-btn transition-all hover:scale-125"><span
+                                                    class="material-symbols-outlined text-3xl star-inactive">star</span></button>
+                                            <button onclick="window.submitRating(2)"
+                                                class="star-btn transition-all hover:scale-125"><span
+                                                    class="material-symbols-outlined text-3xl star-inactive">star</span></button>
+                                            <button onclick="window.submitRating(3)"
+                                                class="star-btn transition-all hover:scale-125"><span
+                                                    class="material-symbols-outlined text-3xl star-inactive">star</span></button>
+                                            <button onclick="window.submitRating(4)"
+                                                class="star-btn transition-all hover:scale-125"><span
+                                                    class="material-symbols-outlined text-3xl star-inactive">star</span></button>
+                                            <button onclick="window.submitRating(5)"
+                                                class="star-btn transition-all hover:scale-125"><span
+                                                    class="material-symbols-outlined text-3xl star-inactive">star</span></button>
+                                        </div>
+                                        <button id="rateBtn"
+                                            class="ml-auto px-8 py-3 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:brightness-110 active:scale-95 transition-all">Submit
+                                            Feedback</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div
+                                    class="bg-gradient-to-b from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 p-8 rounded-2xl border-2 border-primary/20 shadow-xl shadow-primary/5">
+                                    <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary">mark_chat_unread</span>
+                                        Direct Contact
+                                    </h3>
+                                    <div id="contactInfo" class="space-y-6">
+                                        <div
+                                            class="flex items-center justify-between text-slate-600 dark:text-slate-400 text-sm">
+                                            <span>WhatsApp Contact</span>
+                                            <span class="font-bold text-primary">SECURE</span>
+                                        </div>
+                                        <button onclick="window.unlockContact()"
+                                            class="w-full py-4 bg-primary text-white font-black rounded-xl shadow-lg shadow-primary/30 hover:scale-[1.03] active:scale-95 transition-all">
+                                            Unlock Phone Number
+                                        </button>
+                                        <p class="text-center text-[11px] text-slate-400 font-medium">Verified
+                                            professional contacts only.</p>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="p-6 bg-slate-900 text-white rounded-2xl flex flex-col items-center text-center border-t-4 border-primary">
+                                    <span
+                                        class="material-symbols-outlined text-primary mb-2 !text-[44px]">verified_user</span>
+                                    <h4 class="text-sm font-bold tracking-tight">AssignMate Escrow Protection</h4>
+                                    <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">Your payment is only
+                                        released to the writer after you approve the final content.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+        const supabase = createClient(
+            'https://pgdusecpgobhrfpuskbo.supabase.co',
+            'sb_publishable_7fJPiO0hStsCZpHopsZ7hw_EB4aoNM2'
+        );
+
+        let realPhone = 'Not provided';
+        let currentWriterId = null;
+
+        // ─── 1. Header & Local Session ────────────────────────────────
+        async function initSession() {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session?.user) {
+                const user = session.user;
+                const el = document.getElementById('headerAvatar');
+                const photoUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture;
+                const initials = (user.user_metadata?.full_name || user.email || '?').substring(0, 2).toUpperCase();
+                if (photoUrl) el.innerHTML = `<img src="${photoUrl}" class="w-full h-full object-cover">`;
+                else el.innerHTML = `<span class="font-black text-sm text-primary">${initials}</span>`;
+            }
+        }
+
+        // ─── 2. REBUILT Profile Loader (Ultra Strict) ────────────────
+        async function loadWriterData() {
+            // Force hidden states
+            document.getElementById('loadingState').classList.remove('hidden');
+            document.getElementById('errorState').classList.add('hidden');
+            document.getElementById('profileView').classList.add('hidden');
+
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // Collect any possible way an ID could have been passed
+            const idParam = urlParams.get('id');
+            const userParam = urlParams.get('user_id');
+            const uidParam = urlParams.get('uid');
+            const mineParam = urlParams.get('mine') === 'true';
+
+            let lookupId = idParam || userParam || uidParam;
+
+            // LOGGING FOR DEBUGGING
+            console.log("Raw Params:", { idParam, userParam, uidParam, mineParam });
+
+            // If we have NO ID and it's NOT an explicit request for '?mine=true', we can't load.
+            const hasNoInput = !lookupId || lookupId === 'null' || lookupId === 'undefined';
+
+            if (mineParam || hasNoInput) {
+                const { data: { session } } = await supabase.auth.getSession();
+                if (session?.user) {
+                    const { data: own } = await supabase.from('writers').select('id').eq('user_id', session.user.id).single();
+                    if (own) {
+                        lookupId = own.id;
+                    } else if (mineParam) {
+                        showError("You don't have a writer profile yet. Apply on the dashboard!");
+                        return;
+                    }
+                }
+            }
+
+            // If STILL no ID after fallback, fail.
+            if (!lookupId || lookupId === 'null' || lookupId === 'undefined') {
+                showError("No writer identified in the link. Please go back to the directory.");
+                return;
+            }
+
+            console.log("Resolved Lookup Target:", lookupId);
+
+            // FETCHING STRATEGY
+            // 1. Try fetching by writers.id (UUID generated by DB)
+            const { data: w1, error: e1 } = await supabase
+                .from('writers')
+                .select('*, profiles(full_name, avatar_url, phone, avatar_initials)')
+                .eq('id', lookupId)
+                .single();
+
+            let target = w1;
+
+            // 2. Try fetching by writers.user_id (The owner's Auth ID)
+            if (e1 || !w1) {
+                const { data: w2 } = await supabase
+                    .from('writers')
+                    .select('*, profiles(full_name, avatar_url, phone, avatar_initials)')
+                    .eq('user_id', lookupId)
+                    .single();
+
+                if (w2) target = w2;
+            }
+
+            if (!target) {
+                showError("Writer not found. They may have unlisted their profile.");
+                return;
+            }
+
+            renderProfile(target);
+            document.getElementById('loadingState').classList.add('hidden');
+        }
+
+        function showError(msg) {
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('errorState').classList.remove('hidden');
+            document.getElementById('errorMsg').textContent = msg;
+        }
+
+        function renderProfile(writer) {
+            document.getElementById('profileView').classList.remove('hidden');
+
+            const name = writer.profiles?.full_name || 'Verified Writer';
+            const photoUrl = writer.profiles?.avatar_url;
+            const initials = writer.profiles?.avatar_initials || name.substring(0, 2).toUpperCase();
+
+            // Avatar Handling
+            const av = document.getElementById('profileAvatar');
+            if (photoUrl) av.innerHTML = `<img src="${photoUrl}" class="w-full h-full object-cover">`;
+            else av.innerHTML = initials;
+
+            // Text Loading
+            document.getElementById('profileName').textContent = name;
+            document.getElementById('profileRating').textContent = (writer.rating || 0).toFixed(1);
+            document.getElementById('profilePrice').textContent = `₹${Number(writer.price || 0).toLocaleString('en-IN')}`;
+            document.getElementById('profileBio').textContent = writer.bio || 'This writer hasn\'t added a bio yet.';
+
+            currentWriterId = writer.id;
+            realPhone = writer.profiles?.phone || 'Not shared';
+
+            // Check if current logged-in user OWNS this profile
+            supabase.auth.getUser().then(({ data: { user } }) => {
+                if (user && user.id === writer.user_id) {
+                    document.getElementById('ownerActions').classList.remove('hidden');
+                }
+            });
+        }
+
+        // ─── 3. Global Actions ─────────────────────────────────────
+        window.unlockContact = () => {
+            const el = document.getElementById('contactInfo');
+            el.innerHTML = `
+                <div class="p-6 bg-primary/10 rounded-xl border-2 border-primary/20 flex flex-col items-center text-center animate-in zoom-in-95 duration-200">
+                    <span class="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-3">Verified Number</span>
+                    <a href="tel:${realPhone}" class="text-3xl font-black text-slate-900 mb-6 hover:text-primary transition-all">${realPhone}</a>
+                    <div class="flex gap-3 w-full">
+                        <a href="https://wa.me/${realPhone.replace(/\D/g, '')}" target="_blank" class="flex-1 py-4 bg-[#25D366] text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all">
+                           WhatsApp
+                        </a>
+                        <a href="tel:${realPhone}" class="flex-1 py-4 bg-slate-900 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all">
+                           Call Now
+                        </a>
+                    </div>
+                </div>
+            `;
+        };
+
+        window.submitRating = async function (stars) {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session?.user) { alert('Please sign in to rate!'); return; }
+
+            const btn = document.getElementById('rateBtn');
+            btn.disabled = true; btn.textContent = 'Submitting...';
+
+            // UI Feedback
+            const btns = document.querySelectorAll('.star-btn span');
+            btns.forEach((st, idx) => {
+                if (idx < stars) st.classList.add('star-active'), st.classList.remove('star-inactive');
+                else st.classList.remove('star-active'), st.classList.add('star-inactive');
+            });
+
+            const { error } = await supabase.rpc('rate_writer', {
+                target_writer_id: currentWriterId,
+                new_rating_value: stars
+            });
+
+            if (error) {
+                alert('Rating error: ' + error.message);
+                btn.disabled = false; btn.textContent = 'Submit Feedback';
+                return;
+            }
+
+            alert('Rating submitted successfully!');
+            loadWriterData();
+            btn.disabled = false; btn.textContent = 'Submit Feedback';
+        };
+
+        window.deleteMyProfile = async function () {
+            if (!confirm('Are you SURE? This will remove your writer listing from the marketplace.')) return;
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) return;
+
+            const { error } = await supabase.from('writers').delete().eq('user_id', user.id);
+            if (error) { alert('Error: ' + error.message); return; }
+            alert('Your profile has been removed.');
+            window.location.href = 'dashboard.html';
+        };
+
+        initSession();
+        loadWriterData();
+    </script>
+</body>
+
+</html>

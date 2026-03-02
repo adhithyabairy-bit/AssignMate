@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f48c25",
+            "background-light": "#fdfaf7",
+            "background-dark": "#221910",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .whimsical-bg {
+      background-image: radial-gradient(circle at 20% 30%, rgba(244, 140, 37, 0.05) 0%, transparent 20%),
+                        radial-gradient(circle at 80% 70%, rgba(244, 140, 37, 0.05) 0%, transparent 20%);
+    }
+    .cloud-pattern {
+      mask-image: url('https://www.transparenttextures.com/patterns/clouds.png');
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen whimsical-bg">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-primary/10 px-6 py-4 lg:px-20 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-10 bg-primary/20 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl" style="">auto_stories</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-extrabold tracking-tight" style="">AssignMate</h2>
+</div>
+<div class="hidden md:flex items-center gap-2">
+<label class="flex flex-col min-w-40 !h-10 max-w-64" style="">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full bg-primary/5 dark:bg-primary/10 border border-primary/10">
+<div class="text-primary/60 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-lg" style="">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 text-sm placeholder:text-primary/40" placeholder="Search writers..." value="">
+</div>
+</label>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors" href="#" style="">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors" href="#" style="">&nbsp;Apply To Write</a>
+<a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors" href="#" style="">Find&nbsp; Writers</a>
+</nav>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-full size-10 bg-primary/10 text-primary hover:bg-primary/20 transition-all" style="">
+<span class="material-symbols-outlined" style="">notifications</span>
+</button>
+<div class="size-10 rounded-full border-2 border-primary overflow-hidden shadow-sm">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="User avatar profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoeSpS53imjr7dt7HhFKCt4am-1s-vA2YWujce84DbgYIt_VGJHi5AV7u7O9zaWAqR5Fg9VB75QFfMnsu8gsQ7mn-mkRp4StOt68dFVSMdDsIyjxe-vt7mUBLJ8rK5THrV_RO3cEvgPj68L6WL2-e-_O3ehdZM5onVh98LWRPdwmy9YeZGbJbgUzsWIzsANq4W0K3KwbyJJfPvW039ZajE3skvBx1tIrLdJrUEmn6WSO3ts3G6QfzB2FaU_dB3XF69J0_vjrt12vk" style="">
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto w-full px-6 py-10">
+<!-- Welcome Header -->
+<div class="mb-10">
+<h1 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tight mb-3" style="">Writer's Playground 🖋️</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl" style="">The most whimsical marketplace for academic excellence and creative storytelling. Set your own rules, share your talent.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Section A: Apply to Write -->
+<section class="lg:col-span-5 space-y-6">
+<div class="bg-white dark:bg-background-dark/40 border border-primary/10 rounded-xl p-8 shadow-xl shadow-primary/5 relative overflow-hidden">
+<div class="absolute -top-10 -right-10 size-40 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg" style="">edit_note</span>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100" style="">Apply to Write</h2>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-4 p-4 bg-primary/5 rounded-xl border border-primary/10">
+<div class="size-12 rounded-full overflow-hidden shrink-0 border-2 border-white dark:border-slate-800">
+<img class="w-full h-full object-cover" data-alt="Current user mini avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrawcmmgmJWnskfNO7SOL0MHi2bnZ7F3LDjMWXaLxZPakdLnTnwCuXM3KAXmsaXsE6MvQ3O7RbNQ3BKR9c80jLOpgSFp2TUK9of6BHBS_F4AKpHI28gf7NjBL-AwGQbDGO0vt4YPYq68lPCWbTnLBUYQh-thtrcvg_SlXnNpHNJ1K-yrL5ZYkoTT8cOn9ZJcm2pGuoNYbq1Zfj4jbaq90anNDgtBf6OEJr185E4qlR50u1R4yQQ2roywRdCG0eF5dMyp0dTAsGvY4" style="">
+</div>
+<div class="flex-1">
+<textarea class="w-full min-h-[140px] bg-transparent border-none focus:ring-0 p-0 text-slate-700 dark:text-slate-300 placeholder:text-slate-400 text-base resize-none" placeholder="Describe your writing magic... (e.g., Essay expert, Fiction lover, Niche research)"></textarea>
+<div class="flex items-center gap-2 mt-2 pt-4 border-t border-primary/10">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors" style=""><span class="material-symbols-outlined text-[20px]" style="">format_bold</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors" style=""><span class="material-symbols-outlined text-[20px]" style="">format_italic</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors" style=""><span class="material-symbols-outlined text-[20px]" style="">attach_file</span></button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-600 dark:text-slate-400 ml-1" style="">Your Base Rate</label>
+<div class="flex items-center gap-3">
+<div class="relative flex-1">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-bold" style="">₹</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 border border-primary/20 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-semibold" placeholder="Price per 1000 words" type="number">
+</div>
+<button class="bg-primary text-white px-8 py-3 rounded-xl font-bold hover:brightness-110 transition-all shadow-lg shadow-primary/20 flex items-center gap-2" style="">
+                    Submit <span class="material-symbols-outlined text-sm" style="">send</span>
+</button>
+</div>
+<p class="text-xs text-slate-400 mt-1 ml-1 italic" style="">Typically writers charge ₹500 - ₹2000 per project.</p>
+</div>
+</div>
+</div>
+<!-- Subtle Promotional Banner -->
+<div class="bg-primary/10 rounded-xl p-6 border border-primary/20 flex items-center justify-between">
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-3xl text-primary" style="">verified_user</span>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-slate-100" style="">Writer Protection</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400" style="">Escrow payments for every project.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary/40" style="">arrow_forward</span>
+</div>
+</section>
+<!-- Section B: Browse Writers -->
+<section class="lg:col-span-7">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg" style="">group</span>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100" style="">Top Rated Writers</h2>
+</div>
+<button class="text-primary font-semibold text-sm hover:underline" style="">View All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Writer Card 1 -->
+<div class="group bg-white dark:bg-background-dark/40 border border-primary/10 rounded-xl p-5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-full border-2 border-primary/30 p-1 group-hover:border-primary transition-colors">
+<img class="w-full h-full object-cover rounded-full" data-alt="Portrait of Priya S., a writer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7tejBYnOIGOHD3WwWn_S_vzAzVW4lKXDGzci28AX9Bu9Zusp5Smodzvd82feBXYeMuAb9KGKATxSxG7OXplFP9dy8F_5tZ1sY6h_0iLvak5qbSri9wJ2fY-1M1lvJKwAZ1kJjKVh22__mq4uSkjgq81pCvJYZmfkee1zUnP2LEvXaHcPRlcBrGLkU5n3MU9MTKg1DKq8g0bjAIHwgxzneD7klpVkY-HdHNaZeWExoxhe1lkWTE3v3iWJq0WG7kMKEcFVz4el2kpY" style="">
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-lg" style="">Priya Sharma</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-sm fill-1" style="">star</span>
+<span class="text-sm font-bold" style="">4.9</span>
+<span class="text-slate-400 font-normal text-xs ml-1" style="">(124 jobs)</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-400 uppercase font-bold tracking-wider" style="">Price</p>
+<p class="text-xl font-black text-primary" style="">₹1,200</p>
+</div>
+</div>
+<p class="mt-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2" style="">Specializing in academic research papers and case studies for management students. Quick turnaround guaranteed.</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+</div>
+</div>
+<!-- Writer Card 2 -->
+<div class="group bg-white dark:bg-background-dark/40 border border-primary/10 rounded-xl p-5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-full border-2 border-primary/30 p-1 group-hover:border-primary transition-colors">
+<img class="w-full h-full object-cover rounded-full" data-alt="Portrait of Rahul V., a writer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCob55cpVAfMyIh_YkhtetLLLuvk2b0gAwtvV3Y5wEwAJgYkDF9AufWP-d-4vTcERTTYv2eIjqzVmti7TlM2m6hcgdHgzKRPjSDU5uHnBwAkkNzbh8xFCxqr_KgioNLM_4PhovMJD_RMX46VO0Af9LdXHtJHqLZAfBcKvxZ1uDP-yXjrAASh7inPRCBaUlh5EtwvyC4hqv5ks3TuRvQII99bQ8FrdNJT9h01ub2EC9tG2vCQBi8Ffk-ozEFXVP_s0nbxQ7Q-pNQNQQ" style="">
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-lg" style="">Rahul Verma</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-sm fill-1" style="">star</span>
+<span class="text-sm font-bold" style="">4.7</span>
+<span class="text-slate-400 font-normal text-xs ml-1" style="">(89 jobs)</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-400 uppercase font-bold tracking-wider" style="">Price</p>
+<p class="text-xl font-black text-primary" style="">₹850</p>
+</div>
+</div>
+<p class="mt-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2" style="">Creative writing and blog posts are my forte. I bring life to technical topics with a whimsical touch.</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+</div>
+</div>
+<!-- Writer Card 3 -->
+<div class="group bg-white dark:bg-background-dark/40 border border-primary/10 rounded-xl p-5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-full border-2 border-primary/30 p-1 group-hover:border-primary transition-colors">
+<img class="w-full h-full object-cover rounded-full" data-alt="Portrait of Anita K., a writer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxyZ_XDiIa2T6RYFbzreigtIkAHjh8SetO1bnIJaANqBrjZIooefpie0KNgEYuctMRutR-24avdsZxJUsvWVc_53jsJ1uUAf7WuFd1YvwpLBmkiVtQzQ6holQ4N30S_NFah2ZRjy-sqm442o1gXZLXEAUfyBFqIushzmwcg4AABscpG062hKPhbYIRrs2C6uaarm8uQhYtyQ7Jsj3Gx_sF0K_kAlUcdyOpbJ-JS1ai-tkWJYLqGOkFKwlNlo9Yeb7bDkaN_09janY" style="">
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-lg" style="">Anita Kapoor</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-sm fill-1" style="">star</span>
+<span class="text-sm font-bold" style="">5.0</span>
+<span class="text-slate-400 font-normal text-xs ml-1" style="">(45 jobs)</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-400 uppercase font-bold tracking-wider" style=""><span style="letter-spacing: 0.6px;" class="">Price</span></p>
+<p class="text-xl font-black text-primary" style="">₹2,500</p>
+</div>
+</div>
+<p class="mt-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2" style="">Expert in high-end medical research and law thesis writing. PhD level expertise and references included.</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+</div>
+</div>
+<!-- Writer Card 4 -->
+<div class="group bg-white dark:bg-background-dark/40 border border-primary/10 rounded-xl p-5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-full border-2 border-primary/30 p-1 group-hover:border-primary transition-colors">
+<img class="w-full h-full object-cover rounded-full" data-alt="Portrait of Vikram S., a writer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5wrGYTKeMpGZdufvA4CqjxAKnB1O8Wlo50oxFLQMeWc7duNO1BN4woNaAYvJXCBTbYp-1yiqfcP5mmYjFzDgwsLbAm2C_AX0HYfdaUCEd00PLYNoLKp7hmI8aKpAOc9p-XMCun0F4XKdlnhD4vGZs8nHyRnif12EIcoQzJkOrvvtkTvkNhrLg_a5A974i3Tj3uJPdZlmoULLaXjT9sJk2kkRyxxPFTZoDBrWfQYzgT-WShzFJAaP_aBfIpVxLjIFEZ2nhGkZXq8k" style="">
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-lg" style="">Vikram Singh</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-sm fill-1" style="">star</span>
+<span class="text-sm font-bold" style="">4.6</span>
+<span class="text-slate-400 font-normal text-xs ml-1" style="">(210 jobs)</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-400 uppercase font-bold tracking-wider" style=""><span style="letter-spacing: 0.6px;" class="">Price</span></p>
+<p class="text-xl font-black text-primary" style="">₹600</p>
+</div>
+</div>
+<p class="mt-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2" style="">Providing high volume article writing and summary services. Budget-friendly and consistent quality.</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+<span class="px-3 py-1 bg-primary/5 text-primary text-xs font-bold rounded-full" style=""><br></span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Decorative Clouds -->
+<div class="fixed bottom-0 left-0 w-full h-32 pointer-events-none opacity-20 cloud-pattern"></div>
+</div>
+</body></html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>All Writers | AssignMate</title>
+    <meta name="description"
+        content="Browse all verified writers on AssignMate. Find the perfect match for your assignment needs.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#f48c25", "background-light": "#fdfaf7", "background-dark": "#221910" },
+                    fontFamily: { "display": ["Plus Jakarta Sans"] },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .fade-in-2 {
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(244, 140, 37, 0.12);
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner {
+            animation: spin 0.8s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="layout-container flex h-full grow flex-col">
+
+        <!-- Header -->
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-primary/10 px-6 py-4 lg:px-20 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+            <div class="flex items-center gap-8">
+                <a href="dashboard" class="flex items-center gap-3 text-primary">
+                    <div class="size-10 bg-primary/20 rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-2xl">auto_stories</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-slate-100 text-xl font-extrabold tracking-tight">AssignMate</h2>
+                </a>
+            </div>
+            <div class="flex flex-1 justify-end gap-6 items-center">
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors"
+                        href="dashboard">Dashboard</a>
+                    <a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors"
+                        href="manage-posts">Apply To Write</a>
+                    <a class="text-primary font-bold text-sm" href="all-writers">Find Writers</a>
+                </nav>
+                <a href="writer-profile?mine=true" id="userAvatar"
+                    class="size-10 rounded-full border-2 border-primary overflow-hidden shadow-sm bg-primary/20 flex items-center justify-center text-primary cursor-pointer hover:shadow-md transition-all"
+                    title="My Profile">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="max-w-[1200px] mx-auto w-full px-6 py-10">
+
+            <!-- Page Title + Search + Sort -->
+            <div class="fade-in flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <h1 class="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tight mb-2">All Writers
+                    </h1>
+                    <p class="text-slate-500 text-lg">Browse and connect with verified writers on AssignMate.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- Search -->
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary/60">
+                            <span class="material-symbols-outlined text-lg">search</span>
+                        </span>
+                        <input id="searchInput" oninput="filterWriters()"
+                            class="pl-10 pr-4 py-2.5 rounded-full border border-primary/15 bg-white text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 w-48 transition-all focus:w-64"
+                            placeholder="Search writers…">
+                    </div>
+                    <!-- Sort -->
+                    <select id="sortSelect" onchange="filterWriters()"
+                        class="form-select rounded-full border border-primary/15 bg-white text-sm py-2.5 px-4 focus:border-primary focus:ring-2 focus:ring-primary/20">
+                        <option value="rating">Top Rated</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="jobs">Most Jobs</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="fade-in-2 flex flex-col items-center py-24 gap-4">
+                <div class="size-10 rounded-full border-4 border-primary/20 border-t-primary spinner"></div>
+                <p class="text-slate-400 text-sm font-semibold">Loading writers…</p>
+            </div>
+
+            <!-- Writers Grid -->
+            <div id="writersGrid" class="hidden fade-in-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden fade-in-2 py-24 flex flex-col items-center text-center gap-4">
+                <div class="size-20 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-4xl">group_off</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-700">No writers found</h3>
+                <p class="text-slate-400 max-w-sm">No writers have registered yet. Be the first to <a
+                        href="dashboard" class="text-primary font-bold hover:underline">apply to write</a>.</p>
+            </div>
+
+            <!-- No Search Results -->
+            <div id="noResults" class="hidden fade-in-2 py-16 flex flex-col items-center text-center gap-3">
+                <span class="material-symbols-outlined text-primary text-5xl">manage_search</span>
+                <h3 class="font-bold text-slate-700">No results found</h3>
+                <p class="text-slate-400 text-sm">Try a different search term.</p>
+            </div>
+
+        </main>
+
+        <footer class="mt-auto py-6 text-center text-slate-400 text-xs border-t border-primary/5">
+            <p>© 2024 AssignMate. Made with ✨ for students everywhere.</p>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+        const supabase = createClient(
+            'https://pgdusecpgobhrfpuskbo.supabase.co',
+            'sb_publishable_7fJPiO0hStsCZpHopsZ7hw_EB4aoNM2'
+        );
+
+        let allWriters = [];
+
+        // ── Session ──────────────────────────────────────────────────────────────────
+        async function initSession() {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session?.user) renderUserAvatar(session.user);
+        }
+
+        supabase.auth.onAuthStateChange((event, session) => {
+            if (session?.user) renderUserAvatar(session.user);
+        });
+
+        function renderUserAvatar(user) {
+            const el = document.getElementById('userAvatar');
+            const photoUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture;
+            const name = user.user_metadata?.full_name || user.email || '';
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || '?';
+            if (photoUrl) {
+                el.innerHTML = `<img src="${photoUrl}" class="w-full h-full object-cover" alt="Profile">`;
+            } else {
+                el.innerHTML = `<span class="font-black text-sm">${initials}</span>`;
+            }
+        }
+
+        // ── Load Writers ─────────────────────────────────────────────────────────────
+        async function loadWriters() {
+            const sort = document.getElementById('sortSelect')?.value || 'rating';
+            let query = supabase
+                .from('writers')
+                .select('*, profiles(full_name, avatar_initials, avatar_gradient, avatar_color, avatar_url)');
+
+            if (sort === 'rating') query = query.order('rating', { ascending: false }).order('jobs_count', { ascending: false });
+            else if (sort === 'price_asc') query = query.order('price', { ascending: true });
+            else if (sort === 'price_desc') query = query.order('price', { ascending: false });
+            else if (sort === 'jobs') query = query.order('jobs_count', { ascending: false });
+
+            const { data, error } = await query;
+
+            document.getElementById('loadingState').classList.add('hidden');
+
+            if (error) {
+                console.error(error);
+                document.getElementById('emptyState').classList.remove('hidden');
+                return;
+            }
+
+            allWriters = data || [];
+            if (!allWriters.length) {
+                document.getElementById('emptyState').classList.remove('hidden');
+                return;
+            }
+            renderWriters(allWriters);
+        }
+
+        function renderWriters(list) {
+            const grid = document.getElementById('writersGrid');
+            const empty = document.getElementById('emptyState');
+            const noRes = document.getElementById('noResults');
+
+            if (!list.length) {
+                grid.classList.add('hidden');
+                empty.classList.add('hidden');
+                noRes.classList.remove('hidden');
+                return;
+            }
+            noRes.classList.add('hidden');
+            empty.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            grid.innerHTML = list.map(w => {
+                const name = w.profiles?.full_name || 'Anonymous Writer';
+                const initials = w.profiles?.avatar_initials || name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+                const gradient = w.profiles?.avatar_gradient || 'from-orange-200 to-orange-100';
+                const color = w.profiles?.avatar_color || 'text-primary';
+                const photoUrl = w.profiles?.avatar_url;
+                const avatarHtml = photoUrl
+                    ? `<img src="${photoUrl}" class="w-full h-full object-cover rounded-full" alt="${name}">`
+                    : `<span class="font-black text-xl">${initials}</span>`;
+                const stars = '★'.repeat(Math.round(w.rating || 0)) + '☆'.repeat(5 - Math.round(w.rating || 0));
+
+                return `
+        <a href="writer-profile?id=${w.id}"
+          class="block group bg-white dark:bg-background-dark/40 border border-primary/10 rounded-xl p-6 hover:border-primary/40 transition-all cursor-pointer card-hover flex flex-col gap-4">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="size-14 rounded-full border-2 border-primary/20 group-hover:border-primary transition-colors overflow-hidden bg-gradient-to-br ${gradient} flex items-center justify-center ${color} shrink-0">
+                ${avatarHtml}
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base leading-tight">${name}</h3>
+                <div class="flex items-center gap-1 mt-0.5">
+                  <span class="text-primary text-sm tracking-tight">${stars}</span>
+                  <span class="text-slate-400 text-xs ml-1">${(w.rating || 0).toFixed(1)} · ${w.jobs_count || 0} jobs</span>
+                </div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Rate</p>
+              <p class="text-lg font-black text-primary">₹${Number(w.price || 0).toLocaleString('en-IN')}</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 line-clamp-2 flex-1">${w.bio || 'No bio provided.'}</p>
+          <div class="w-full py-2.5 rounded-full border-2 border-primary text-primary font-bold text-sm text-center group-hover:bg-primary group-hover:text-white transition-all">
+            View Profile
+          </div>
+        </a>`;
+            }).join('');
+        }
+
+        // ── Filter + Sort ─────────────────────────────────────────────────────────────
+        window.filterWriters = function () {
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            const sort = document.getElementById('sortSelect').value;
+
+            let list = allWriters.filter(w => {
+                const name = (w.profiles?.full_name || '').toLowerCase();
+                const bio = (w.bio || '').toLowerCase();
+                return !q || name.includes(q) || bio.includes(q);
+            });
+
+            if (sort === 'price_asc') list.sort((a, b) => (a.price || 0) - (b.price || 0));
+            if (sort === 'price_desc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
+            if (sort === 'rating') list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+            if (sort === 'jobs') list.sort((a, b) => (b.jobs_count || 0) - (a.jobs_count || 0));
+
+            renderWriters(list);
+        };
+
+        // Init
+        initSession();
+        loadWriters();
+    </script>
+</body>
+
+</html>
